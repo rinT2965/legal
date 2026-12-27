@@ -73,3 +73,57 @@ ol {
   padding: 12px 0;
   border-bottom: 1px solid var(--line);
 }
+
+/* トップページ */
+.copy {
+  margin: 16px 0 0;
+  font-family: "Hiragino Mincho ProN", serif;
+  font-size: 18px;
+  line-height: 2;
+}
+
+.release {
+  display: inline-block;
+  margin: 24px 0 0;
+  padding: 6px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.features dt {
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+.features dd {
+  margin: 4px 0 0;
+}
+
+.app a {
+  color: var(--mute);
+  text-decoration: none;
+}
+
+/* 寄付の実績 */
+.donations {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.donations th,
+.donations td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.donations th {
+  color: var(--mute);
+  font-weight: normal;
+}
+
+.pending {
+  color: var(--mute);
+}
