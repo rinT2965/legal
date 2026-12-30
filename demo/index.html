@@ -355,6 +355,37 @@
       pointer-events: auto;
     }
 
+    /* ハガキの裏の左下：めくった一節をシェアする、控えめなボタン */
+    .share {
+      position: absolute;
+      left: 7%;
+      bottom: 4.5%;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35em;
+      padding: 0.5em 0.6em;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      opacity: 0.6;
+      font: inherit;
+      font-size: clamp(10px, 3.8cqw, 12px);
+      cursor: pointer;
+    }
+
+    .share svg {
+      width: 1.25em;
+      height: 1.25em;
+    }
+
+    .card.under .share {
+      visibility: hidden;
+    }
+
+    .share:active {
+      opacity: 0.35;
+    }
+
     .ask {
       margin: 0 0 16px;
       font-family: var(--mincho);
@@ -427,6 +458,7 @@
       }
     }
   </style>
+  <script src="../analytics.js" defer></script>
 </head>
 <body>
 
@@ -446,6 +478,7 @@
           <div class="face back">
             <p class="passage"></p>
             <p class="source"></p>
+            <button class="share" type="button" tabindex="-1" aria-label="この一節をシェア"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>シェア</button>
           </div>
         </div>
       </div>
@@ -518,11 +551,17 @@
       const flip = () => {
         if (card.classList.contains("flipped") || card.classList.contains("under")) return;
         card.classList.add("flipped");
+        card.querySelector(".share").tabIndex = 0;
         card.setAttribute("aria-label", "めくったハガキ");
         document.getElementById("tagline").classList.add("hide");
         after.classList.add("show");
       };
       card.addEventListener("click", flip);
+      card.querySelector(".share").addEventListener("click", (e) => {
+        if (!card.classList.contains("flipped")) return; // 伏せているあいだは、ふつうにめくる
+        e.stopPropagation();
+        share(p);
+      });
       card.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); }
       });
@@ -563,6 +602,20 @@
         if (stack.getBoundingClientRect().top < 0) stack.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
+
+    // 一節をシェアする。iPhone などでは共有シートを、PC では X の投稿画面を開く
+    async function share(p) {
+      const body = p.text.replace(/\n/g, "").replace(/^「(.*)」$/, "$1");
+      const quote = body.length > 100 ? body.slice(0, 100) + "…" : body;
+      const text = `「${quote}」\n${p.author}『${p.title}』\n#ほんたび`;
+      const url = "https://hontabi.app/demo/";
+      if (navigator.share) {
+        try { await navigator.share({ text, url }); } catch (e) { /* 閉じただけ */ }
+        return;
+      }
+      const intent = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+      window.open(intent, "_blank", "noopener");
+    }
 
     stack.appendChild(makeCard(FIRST));
   </script>
