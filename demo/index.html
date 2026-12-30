@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>名作から、一節が届きました｜ほんたび</title>
+  <meta name="description" content="ハガキをめくると、名作の一節があらわれます。毎日届く、名作の一節。読書アプリ「ほんたび」。" />
+  <meta name="theme-color" content="#8AB9D4" />
+  <link rel="icon" href="../images/favicon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hontabi.app/demo/" />
+  <meta property="og:title" content="名作から、一節が届きました" />
+  <meta property="og:description" content="ハガキをめくると、名作の一節があらわれます。" />
+  <meta property="og:image" content="https://hontabi.app/demo/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --sky: #8ab9d4;
+      --accent: #2973a5;
+      --ink: #1c1c1c;
+      --text: #3b4855;
+      --kraft: #d2ae89;
+      --kraft-edge: #bd9871;
+      --kraft-stamp: #6b4a2c;
+      --kraft-sender: #432b18;
+      --kraft-ink: #2e1e13;
+      --zip: #c8483a;
+      --cream: #fefdfa;
+      --rule: #f3d6cb;
+      --edge: #e2ddd2;
+      --mincho: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
+      --gothic: -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 40px 20px 48px;
+      background: var(--sky);
+      color: var(--paper, #fff);
+      font-family: var(--gothic);
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 最初はハガキが画面の真ん中に来るように、上下に同じだけ余白をとる */
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    /* ===== ハガキ ===== */
+    .card {
+      width: min(78vw, 300px);
+      aspect-ratio: 300 / 470;
+      perspective: 1400px;
+      cursor: pointer;
+      border: 0;
+      padding: 0;
+      background: none;
+      font: inherit;
+      color: inherit;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.3, 0.7, 0.2, 1);
+    }
+
+    .card.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(28, 28, 28, 0.22);
+    }
+
+    /* おもて：クラフト紙 */
+    .front {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--kraft-edge);
+      background: var(--kraft) url("kraft.webp") center / cover;
+    }
+
+    .zip {
+      position: absolute;
+      top: 8%;
+      left: 7%;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      opacity: 0.85;
+    }
+
+    .zip i {
+      width: 17px;
+      height: 23px;
+      border: 1.5px solid var(--zip);
+    }
+
+    .zip b {
+      width: 8px;
+      height: 1.5px;
+      margin: 0 1px;
+      background: var(--zip);
+    }
+
+    .stamp {
+      position: absolute;
+      top: 6%;
+      right: 5%;
+      width: 26%;
+      transform: rotate(3deg);
+    }
+
+    .stamp img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .stamp span {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 65%;
+      text-align: center;
+      font-family: var(--mincho);
+      font-size: 9.5px;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .postmark {
+      position: absolute;
+      top: 19%;
+      right: 15%;
+      width: 24%;
+      aspect-ratio: 1;
+      border: 1.6px solid var(--kraft-stamp);
+      border-radius: 50%;
+      color: var(--kraft-stamp);
+      font-family: var(--mincho);
+      opacity: 0.8;
+    }
+
+    .postmark::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border: 0.8px solid var(--kraft-stamp);
+      border-radius: 50%;
+    }
+
+    .postmark p {
+      position: absolute;
+      left: 0;
+      right: 0;
+      margin: 0;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .pm-top {
+      top: 20%;
+      font-size: 8px;
+      letter-spacing: 0.1em;
+    }
+
+    .pm-date {
+      top: 39%;
+      left: 10% !important;
+      right: 10% !important;
+      padding: 3px 0;
+      border-top: 1px solid var(--kraft-stamp);
+      border-bottom: 1px solid var(--kraft-stamp);
+      font-size: 11px;
+    }
+
+    .pm-bottom {
+      top: 70%;
+      font-size: 8px;
+    }
+
+    .sender {
+      margin-top: 18%;
+      writing-mode: vertical-rl;
+      font-family: var(--mincho);
+      font-size: clamp(30px, 10vw, 38px);
+      letter-spacing: 0.12em;
+      color: var(--kraft-sender);
+    }
+
+    .tap {
+      position: absolute;
+      bottom: 6%;
+      left: 0;
+      right: 0;
+      margin: 0;
+      text-align: center;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: var(--kraft-ink);
+      opacity: 0.85;
+    }
+
+    /* うら：便せん */
+    .back {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 12% 9% 10%;
+      border: 1px solid var(--edge);
+      background: var(--cream);
+      color: var(--text);
+      transform: rotateY(180deg);
+      text-align: left;
+    }
+
+    .passage {
+      margin: 0;
+      font-family: var(--mincho);
+      font-size: clamp(14px, 4.3vw, 16px);
+      line-height: 2.1;
+      letter-spacing: 0.08em;
+      white-space: pre-line;
+      /* 便せんの罫線 */
+      background-image: linear-gradient(to bottom, transparent calc(100% - 1px), var(--rule) calc(100% - 1px));
+      background-size: 100% 2.1em;
+      background-position: 0 -0.1em;
+    }
+
+    .source {
+      margin: 1.6em 0 0;
+      font-family: var(--mincho);
+      font-size: 13px;
+      line-height: 1.8;
+      text-align: right;
+      color: var(--text);
+    }
+
+    /* ===== めくったあとに出るもの ===== */
+    .after {
+      width: min(100%, 360px);
+      margin-top: 32px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.5s ease 0.5s, transform 0.5s ease 0.5s;
+      pointer-events: none;
+    }
+
+    .after.show {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+
+    .ask {
+      margin: 0 0 14px;
+      font-family: var(--mincho);
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 8px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .chip.on {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .cta {
+      display: none;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .cta.show {
+      display: block;
+    }
+
+    .cta p {
+      margin: 0 0 16px;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px 10px 12px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+    }
+
+    .about {
+      display: inline-block;
+      margin-top: 18px;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 12px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card-inner,
+      .after {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="stage">
+    <div class="card" id="card" role="button" tabindex="0" aria-label="ハガキをめくる">
+      <div class="card-inner">
+        <div class="face front" aria-hidden="true">
+          <div class="zip"><i></i><i></i><i></i><b></b><i></i><i></i><i></i><i></i></div>
+          <div class="stamp"><img src="stamp.png" alt="" width="90" height="104" /><span>ほんたび</span></div>
+          <div class="postmark"><p class="pm-top">ほんたび</p><p class="pm-date" id="date"></p><p class="pm-bottom">〒</p></div>
+          <p class="sender" id="sender"></p>
+          <p class="tap">タップしてめくる</p>
+        </div>
+        <div class="face back">
+          <p class="passage" id="passage"></p>
+          <p class="source" id="source"></p>
+        </div>
+      </div>
+    </div>
+
+    <section class="after" id="after" aria-live="polite">
+      <p class="ask">次は、どんな一節を読みたい？</p>
+      <div class="chips">
+        <button class="chip" type="button" data-theme="love">恋愛</button>
+        <button class="chip" type="button" data-theme="life">生き方</button>
+        <button class="chip" type="button" data-theme="solitude">孤独</button>
+        <button class="chip" type="button" data-theme="nature">自然</button>
+      </div>
+
+      <div class="cta" id="cta">
+        <p>アプリでは、選んだテーマや読んだ一節から、<br />毎朝あなた好みの3つが届きます。</p>
+        <a class="button" href="https://hontabi.app/"><img src="../images/icon.png" alt="" />2027年1月14日 App Storeで公開</a>
+      </div>
+      <a class="about" href="https://hontabi.app/">ほんたびについて</a>
+    </section>
+  </main>
+
+  <script>
+    // 一節は、アプリで届く一節から選んだもの（作品はすべて青空文庫）
+    const FIRST = {
+      author: "夏目漱石", title: "夢十夜",
+      text: "「死んだら、埋めて下さい。大きな真珠貝で穴を掘って。そうして天から落ちて来る星の破片を墓標に置いて下さい。そうして墓の傍に待っていて下さい。また逢いに来ますから」",
+    };
+    const BY_THEME = {
+      love: [
+        { author: "太宰治", title: "古典風", text: "言葉がいけないのでございましょう。愛しています、というこの言葉は、言葉にすれば、なんとまあ白々しく、きざっぽい、もどかしい言葉なのか、私は、言葉を憎みます。" },
+        { author: "太宰治", title: "斜陽", text: "私は確信したい。人間は恋と革命のために生れて来たのだ。" },
+      ],
+      life: [
+        { author: "太宰治", title: "女生徒", text: "明日もまた、同じ日が来るのだろう。幸福は一生、来ないのだ。それは、わかっている。けれども、きっと来る、あすは来る、と信じて寝るのがいいのでしょう。" },
+        { author: "太宰治", title: "葉", text: "「ほんとうに、言葉は短いほどよい。それだけで、信じさせることができるならば」" },
+      ],
+      solitude: [
+        { author: "夏目漱石", title: "こころ", text: "人間を愛し得る人、愛せずにはいられない人、それでいて自分の懐に入ろうとするものを、手をひろげて抱き締める事のできない人、――これが先生であった。" },
+        { author: "太宰治", title: "待つ", text: "私を忘れないで下さいませ。毎日、毎日、駅へお迎えに行っては、むなしく家へ帰って来る二十の娘を笑わずに、どうか覚えて置いて下さいませ。その小さい駅の名は、わざとお教え申しません。お教えせずとも、あなたは、いつか私を見掛ける。" },
+      ],
+      nature: [
+        { author: "宮沢賢治", title: "やまなし", text: "にわかにパッと明るくなり、日光の黄金は夢のように水の中に降って来ました。\n波から来る光の網が、底の白い磐の上で美しくゆらゆらのびたりちぢんだりしました。泡や小さなごみからはまっすぐな影の棒が、斜めに水の中に並んで立ちました。" },
+        { author: "太宰治", title: "新郎", text: "きょう一日を、よろこび、努め、人には優しくして暮したい。青空もこのごろは、ばかに綺麗だ。舟を浮べたいくらい綺麗だ。山茶花の花びらは、桜貝。音たてて散っている。こんなに見事な花びらだったかと、ことしはじめて驚いている。何もかも、なつかしいのだ。" },
+      ],
+    };
+
+    const card = document.getElementById("card");
+    const after = document.getElementById("after");
+    const cta = document.getElementById("cta");
+    const next = { love: 0, life: 0, solitude: 0, nature: 0 }; // テーマごとに、次に出す一節
+    let picked = false; // テーマを選んでめくったか
+
+    // 消印の日付：郵便局と同じく、令和の年.月.日
+    const now = new Date();
+    document.getElementById("date").textContent =
+      `${now.getFullYear() - 2018}.${now.getMonth() + 1}.${now.getDate()}`;
+
+    // おもてに差出人、うらに一節を書く
+    function write(p) {
+      document.getElementById("sender").textContent = `${p.author}より`;
+      document.getElementById("passage").textContent = p.text;
+      document.getElementById("source").innerHTML = `${p.author}<br>『${p.title}』`;
+    }
+
+    // ハガキをめくる（めくったあとは、もう一度押しても戻さない）
+    function flip() {
+      if (card.classList.contains("flipped")) return;
+      card.classList.add("flipped");
+      card.setAttribute("aria-label", "めくったハガキ");
+      after.classList.add("show");
+      if (picked) cta.classList.add("show");
+    }
+    card.addEventListener("click", flip);
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); }
+    });
+
+    // テーマを選ぶと、そのテーマの一節が書かれたハガキが、伏せた状態でもう1枚届く
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const theme = chip.dataset.theme;
+        const list = BY_THEME[theme];
+        const p = list[next[theme] % list.length];
+        next[theme] += 1;
+        picked = true;
+        document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c === chip));
+
+        // 裏返しているあいだに、新しい一節が見えないよう、おもてに戻してから書きかえる
+        card.classList.remove("flipped");
+        card.setAttribute("aria-label", "ハガキをめくる");
+        document.getElementById("sender").textContent = `${p.author}より`;
+        setTimeout(() => write(p), 400);
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+
+    write(FIRST);
+  </script>
+</body>
+</html>
