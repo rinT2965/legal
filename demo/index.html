@@ -67,16 +67,44 @@
     }
 
     /* ===== ハガキ ===== */
-    .card {
+    /* ハガキを重ねて置く台。届いたハガキは、前のハガキの上に重なる */
+    .stack {
+      position: relative;
       width: min(78vw, 300px);
       aspect-ratio: 300 / 470;
+    }
+
+    .card {
+      position: absolute;
+      inset: 0;
       perspective: 1400px;
       cursor: pointer;
-      border: 0;
-      padding: 0;
-      background: none;
-      font: inherit;
-      color: inherit;
+      transform: rotate(var(--r, 0deg));
+    }
+
+    /* 下になったハガキは、少しずれて見える。押しても反応しない */
+    .card.under {
+      cursor: default;
+      pointer-events: none;
+      transition: transform 0.5s ease;
+      transform: translate(var(--dx, -6px), 6px) rotate(var(--ur, -3deg));
+    }
+
+    /* 上から、するっと落ちてくる */
+    .card.drop {
+      animation: drop 0.75s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+    }
+
+    @keyframes drop {
+      0% {
+        transform: translateY(-115vh) rotate(-10deg);
+      }
+      72% {
+        transform: translateY(8px) rotate(calc(var(--r, 0deg) + 1deg));
+      }
+      100% {
+        transform: translateY(0) rotate(var(--r, 0deg));
+      }
     }
 
     .card-inner {
@@ -363,27 +391,35 @@
       .after {
         transition: none;
       }
+
+      .card.drop {
+        animation: none;
+      }
     }
   </style>
 </head>
 <body>
 
   <main class="stage">
-    <div class="card" id="card" role="button" tabindex="0" aria-label="ハガキをめくる">
-      <div class="card-inner">
-        <div class="face front" aria-hidden="true">
-          <div class="zip"><i></i><i></i><i></i><b></b><i></i><i></i><i></i><i></i></div>
-          <div class="stamp"><img src="stamp.png" alt="" width="90" height="104" /><span>ほんたび</span></div>
-          <div class="postmark"><p class="pm-top">ほんたび</p><p class="pm-date" id="date"></p><p class="pm-bottom">〒</p></div>
-          <p class="sender" id="sender"></p>
-          <p class="tap">タップしてめくる</p>
-        </div>
-        <div class="face back">
-          <p class="passage" id="passage"></p>
-          <p class="source" id="source"></p>
+    <div class="stack" id="stack"></div>
+
+    <template id="card-template">
+      <div class="card" role="button" tabindex="0" aria-label="ハガキをめくる">
+        <div class="card-inner">
+          <div class="face front" aria-hidden="true">
+            <div class="zip"><i></i><i></i><i></i><b></b><i></i><i></i><i></i><i></i></div>
+            <div class="stamp"><img src="stamp.png" alt="" width="90" height="104" /><span>ほんたび</span></div>
+            <div class="postmark"><p class="pm-top">ほんたび</p><p class="pm-date"></p><p class="pm-bottom">〒</p></div>
+            <p class="sender"></p>
+            <p class="tap">タップしてめくる</p>
+          </div>
+          <div class="face back">
+            <p class="passage"></p>
+            <p class="source"></p>
+          </div>
         </div>
       </div>
-    </div>
+    </template>
 
     <section class="after" id="after" aria-live="polite">
       <p class="ask">次は、どんな一節を読みたい？</p>
@@ -427,7 +463,8 @@
       ],
     };
 
-    const card = document.getElementById("card");
+    const stack = document.getElementById("stack");
+    const template = document.getElementById("card-template");
     const after = document.getElementById("after");
     const cta = document.getElementById("cta");
     const next = { love: 0, life: 0, solitude: 0, nature: 0 }; // テーマごとに、次に出す一節
@@ -435,30 +472,30 @@
 
     // 消印の日付：郵便局と同じく、令和の年.月.日
     const now = new Date();
-    document.getElementById("date").textContent =
-      `${now.getFullYear() - 2018}.${now.getMonth() + 1}.${now.getDate()}`;
+    const DATE = `${now.getFullYear() - 2018}.${now.getMonth() + 1}.${now.getDate()}`;
 
-    // おもてに差出人、うらに一節を書く
-    function write(p) {
-      document.getElementById("sender").textContent = `${p.author}より`;
-      document.getElementById("passage").textContent = p.text;
-      document.getElementById("source").innerHTML = `${p.author}<br>『${p.title}』`;
+    // 一節を書いたハガキを1枚作る（伏せた状態）
+    function makeCard(p) {
+      const card = template.content.firstElementChild.cloneNode(true);
+      card.querySelector(".pm-date").textContent = DATE;
+      card.querySelector(".sender").textContent = `${p.author}より`;
+      card.querySelector(".passage").textContent = p.text;
+      card.querySelector(".source").innerHTML = `${p.author}<br>『${p.title}』`;
+      const flip = () => {
+        if (card.classList.contains("flipped") || card.classList.contains("under")) return;
+        card.classList.add("flipped");
+        card.setAttribute("aria-label", "めくったハガキ");
+        after.classList.add("show");
+        if (picked) cta.classList.add("show");
+      };
+      card.addEventListener("click", flip);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); }
+      });
+      return card;
     }
 
-    // ハガキをめくる（めくったあとは、もう一度押しても戻さない）
-    function flip() {
-      if (card.classList.contains("flipped")) return;
-      card.classList.add("flipped");
-      card.setAttribute("aria-label", "めくったハガキ");
-      after.classList.add("show");
-      if (picked) cta.classList.add("show");
-    }
-    card.addEventListener("click", flip);
-    card.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); }
-    });
-
-    // テーマを選ぶと、そのテーマの一節が書かれたハガキが、伏せた状態でもう1枚届く
+    // テーマを選ぶと、そのテーマの一節が書かれたハガキが、上から落ちてきて重なる
     document.querySelectorAll(".chip").forEach((chip) => {
       chip.addEventListener("click", () => {
         const theme = chip.dataset.theme;
@@ -468,16 +505,28 @@
         picked = true;
         document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c === chip));
 
-        // 裏返しているあいだに、新しい一節が見えないよう、おもてに戻してから書きかえる
-        card.classList.remove("flipped");
-        card.setAttribute("aria-label", "ハガキをめくる");
-        document.getElementById("sender").textContent = `${p.author}より`;
-        setTimeout(() => write(p), 400);
-        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        // いまのハガキは下になって、少しずれる。もっと下のハガキは片づける
+        const cards = stack.querySelectorAll(".card");
+        cards.forEach((c, i) => {
+          if (i < cards.length - 1) c.remove();
+        });
+        const top = cards[cards.length - 1];
+        if (top) {
+          top.classList.remove("drop");
+          top.classList.add("under");
+          top.style.setProperty("--ur", `${(Math.random() * 4 - 6).toFixed(1)}deg`);
+        }
+
+        // 新しいハガキは、ほんの少し傾いて落ちてくる
+        const card = makeCard(p);
+        card.style.setProperty("--r", `${(Math.random() * 3 - 1.5).toFixed(1)}deg`);
+        card.classList.add("drop");
+        stack.appendChild(card);
+        stack.scrollIntoView({ behavior: "smooth", block: "center" });
       });
     });
 
-    write(FIRST);
+    stack.appendChild(makeCard(FIRST));
   </script>
 </body>
 </html>
