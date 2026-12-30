@@ -317,7 +317,8 @@
       margin: 0 0 0.9em;
       padding-left: 0.55em;
       font-family: var(--mincho);
-      font-size: 27px;
+      font-size: min(32px, 8.6vw); /* 小さい画面でも1行に収まるように */
+      white-space: nowrap;
       font-weight: 700;
       letter-spacing: 0.12em;
       transition: opacity 0.4s ease;
