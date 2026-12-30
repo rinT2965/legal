@@ -87,8 +87,7 @@
 
     /* 下になったハガキは、その場から動かさない。押しても反応しない */
     .card.under {
-      cursor: default;
-      pointer-events: none;
+      opacity: 1;
     }
 
     /* 上から、するっと落ちてくる */
@@ -381,13 +380,19 @@
       cursor: pointer;
     }
 
-    /* 選んでいるチップは、押しても何も起きない */
+    /* 一度選んだチップは、もう押せない */
+    .chip.used {
+      cursor: default;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+
+    /* いま選んでいるチップ */
     .chip.on {
       border-color: var(--ink);
       background: var(--ink);
       color: #fff;
-      cursor: default;
-      pointer-events: none;
+      opacity: 1;
     }
 
 
@@ -527,7 +532,7 @@
     // テーマを選ぶと、そのテーマの一節が書かれたハガキが、上から落ちてきて重なる
     document.querySelectorAll(".chip").forEach((chip) => {
       chip.addEventListener("click", () => {
-        if (chip.classList.contains("on")) return;
+        if (chip.classList.contains("used")) return;
         const theme = chip.dataset.theme;
         const list = BY_THEME[theme];
         const p = list[next[theme] % list.length];
@@ -536,6 +541,8 @@
           c.classList.toggle("on", c === chip);
           c.setAttribute("aria-pressed", c === chip ? "true" : "false");
         });
+        chip.classList.add("used");
+        chip.disabled = true;
 
         // いまのハガキは、その場で下になる。ハガキは片づけず、どんどん重ねていく
         const cards = stack.querySelectorAll(".card");
