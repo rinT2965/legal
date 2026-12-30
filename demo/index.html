@@ -48,7 +48,7 @@
       align-items: center;
       min-height: 100vh;
       min-height: 100svh;
-      padding: 40px 20px 48px;
+      padding: 40px 20px 0;
       background: var(--sky);
       color: var(--paper, #fff);
       font-family: var(--gothic);
@@ -56,27 +56,58 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* 最初はハガキが画面の真ん中に来るように、上下に同じだけ余白をとる */
+    /* ハガキを上に置き、その下の余白を、画面の下まで .below が受け持つ */
     .stage {
       flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       width: 100%;
     }
 
     /* ===== ハガキ ===== */
-    .card {
-      width: min(78vw, 300px);
+    /* ハガキを重ねて置く台。届いたハガキは、前のハガキの上に重なる */
+    .stack {
+      position: relative;
+      /* 背の低い画面では、下にコピーの余白が残るように、ハガキを小さくする */
+      /* ただし小さくしすぎない（240px より小さくはしない） */
+      width: min(78vw, clamp(240px, calc((100vh - 260px) * 0.638), 300px));
+      width: min(78vw, clamp(240px, calc((100svh - 260px) * 0.638), 300px));
+      container-type: inline-size; /* 中の文字や枠を、ハガキの幅に合わせて縮める */
       aspect-ratio: 300 / 470;
+    }
+
+    .card {
+      position: absolute;
+      inset: 0;
       perspective: 1400px;
       cursor: pointer;
-      border: 0;
-      padding: 0;
-      background: none;
-      font: inherit;
-      color: inherit;
+      transform: rotate(var(--r, 0deg));
+    }
+
+    /* 下になったハガキは、少しずれて見える。押しても反応しない */
+    .card.under {
+      cursor: default;
+      pointer-events: none;
+      transition: transform 0.5s ease;
+      transform: translate(var(--dx, -6px), 6px) rotate(var(--ur, -3deg));
+    }
+
+    /* 上から、するっと落ちてくる */
+    .card.drop {
+      animation: drop 0.75s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+    }
+
+    @keyframes drop {
+      0% {
+        transform: translateY(-115vh) rotate(-10deg);
+      }
+      72% {
+        transform: translateY(8px) rotate(calc(var(--r, 0deg) + 1deg));
+      }
+      100% {
+        transform: translateY(0) rotate(var(--r, 0deg));
+      }
     }
 
     .card-inner {
@@ -121,13 +152,13 @@
     }
 
     .zip i {
-      width: 17px;
-      height: 23px;
+      width: 5.6cqw;
+      height: 7.6cqw;
       border: 1.5px solid var(--zip);
     }
 
     .zip b {
-      width: 8px;
+      width: 2.6cqw;
       height: 1.5px;
       margin: 0 1px;
       background: var(--zip);
@@ -154,7 +185,7 @@
       top: 65%;
       text-align: center;
       font-family: var(--mincho);
-      font-size: 9.5px;
+      font-size: 3.2cqw;
       letter-spacing: 0.04em;
       color: rgba(255, 255, 255, 0.92);
     }
@@ -191,7 +222,7 @@
 
     .pm-top {
       top: 20%;
-      font-size: 8px;
+      font-size: 2.7cqw;
       letter-spacing: 0.1em;
     }
 
@@ -202,19 +233,19 @@
       padding: 3px 0;
       border-top: 1px solid var(--kraft-stamp);
       border-bottom: 1px solid var(--kraft-stamp);
-      font-size: 11px;
+      font-size: 3.6cqw;
     }
 
     .pm-bottom {
       top: 70%;
-      font-size: 8px;
+      font-size: 2.7cqw;
     }
 
     .sender {
       margin-top: 18%;
       writing-mode: vertical-rl;
       font-family: var(--mincho);
-      font-size: clamp(30px, 10vw, 38px);
+      font-size: 12cqw;
       letter-spacing: 0.12em;
       color: var(--kraft-sender);
     }
@@ -248,7 +279,7 @@
     .passage {
       margin: 0;
       font-family: var(--mincho);
-      font-size: clamp(14px, 4.3vw, 16px);
+      font-size: clamp(12px, 5.2cqw, 16px);
       line-height: 2.1;
       letter-spacing: 0.08em;
       white-space: pre-line;
@@ -261,21 +292,58 @@
     .source {
       margin: 1.6em 0 0;
       font-family: var(--mincho);
-      font-size: 13px;
+      font-size: clamp(11px, 4.3cqw, 13px);
       line-height: 1.8;
       text-align: right;
       color: var(--text);
     }
 
-    /* ===== めくったあとに出るもの ===== */
-    .after {
+    /* ===== ハガキの下：めくる前はコピー、めくったあとは質問 ===== */
+    /* 2つを同じ場所に重ねて、入れかえる（ページの高さが変わらないように） */
+    .below {
+      position: relative;
+      flex: 1;
+      display: grid;
+      justify-items: center;
       width: min(100%, 360px);
-      margin-top: 32px;
+    }
+
+    .below > * {
+      grid-area: 1 / 1;
+    }
+
+    /* コピーは、ハガキの下の余白の、ちょうど真ん中に */
+    .tagline {
+      align-self: center;
+      margin: 0;
+      font-family: var(--mincho);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      transition: opacity 0.4s ease;
+    }
+
+    .tagline.hide {
+      opacity: 0;
+    }
+
+    .after {
+      align-self: start;
+      padding: 24px 0 28px;
+      width: 100%;
       text-align: center;
       opacity: 0;
       transform: translateY(8px);
       transition: opacity 0.5s ease 0.5s, transform 0.5s ease 0.5s;
       pointer-events: none;
+    }
+
+    /* めくる前は、場所をとらない（コピーが余白の真ん中に来るように） */
+    .after:not(.show) {
+      position: absolute;
+      top: 0;
+      height: 0;
+      overflow: hidden;
     }
 
     .after.show {
@@ -285,9 +353,9 @@
     }
 
     .ask {
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       font-family: var(--mincho);
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
     }
 
@@ -315,53 +383,33 @@
       color: #fff;
     }
 
-    .cta {
-      display: none;
-      margin-top: 28px;
-      padding-top: 24px;
-      border-top: 1px solid rgba(255, 255, 255, 0.4);
-    }
 
-    .cta.show {
-      display: block;
-    }
-
-    .cta p {
-      margin: 0 0 16px;
-      font-size: 14px;
+    /* めくったあと、チップの下に出る控えめな案内 */
+    .note {
+      margin: 22px 0 0;
+      font-size: 12.5px;
       line-height: 1.8;
+      color: rgba(255, 255, 255, 0.92);
     }
 
-    .button {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 20px 10px 12px;
-      border-radius: 999px;
-      background: #fff;
-      color: var(--accent);
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .button img {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-    }
-
-    .about {
+    .note a {
       display: inline-block;
-      margin-top: 18px;
-      color: rgba(255, 255, 255, 0.85);
-      font-size: 12px;
+      margin-top: 4px;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     @media (prefers-reduced-motion: reduce) {
       .card-inner,
+      .tagline,
       .after {
         transition: none;
+      }
+
+      .card.drop {
+        animation: none;
       }
     }
   </style>
@@ -369,22 +417,28 @@
 <body>
 
   <main class="stage">
-    <div class="card" id="card" role="button" tabindex="0" aria-label="ハガキをめくる">
-      <div class="card-inner">
-        <div class="face front" aria-hidden="true">
-          <div class="zip"><i></i><i></i><i></i><b></b><i></i><i></i><i></i><i></i></div>
-          <div class="stamp"><img src="stamp.png" alt="" width="90" height="104" /><span>ほんたび</span></div>
-          <div class="postmark"><p class="pm-top">ほんたび</p><p class="pm-date" id="date"></p><p class="pm-bottom">〒</p></div>
-          <p class="sender" id="sender"></p>
-          <p class="tap">タップしてめくる</p>
-        </div>
-        <div class="face back">
-          <p class="passage" id="passage"></p>
-          <p class="source" id="source"></p>
+    <div class="stack" id="stack"></div>
+
+    <template id="card-template">
+      <div class="card" role="button" tabindex="0" aria-label="ハガキをめくる">
+        <div class="card-inner">
+          <div class="face front" aria-hidden="true">
+            <div class="zip"><i></i><i></i><i></i><b></b><i></i><i></i><i></i><i></i></div>
+            <div class="stamp"><img src="stamp.png" alt="" width="90" height="104" /><span>ほんたび</span></div>
+            <div class="postmark"><p class="pm-top">ほんたび</p><p class="pm-date"></p><p class="pm-bottom">〒</p></div>
+            <p class="sender"></p>
+            <p class="tap">タップしてめくる</p>
+          </div>
+          <div class="face back">
+            <p class="passage"></p>
+            <p class="source"></p>
+          </div>
         </div>
       </div>
-    </div>
+    </template>
 
+    <div class="below">
+    <p class="tagline" id="tagline">本と旅に出よう。</p>
     <section class="after" id="after" aria-live="polite">
       <p class="ask">次は、どんな一節を読みたい？</p>
       <div class="chips">
@@ -394,15 +448,21 @@
         <button class="chip" type="button" data-theme="nature">自然</button>
       </div>
 
-      <div class="cta" id="cta">
-        <p>アプリでは、選んだテーマや読んだ一節から、<br />毎朝あなた好みの3つが届きます。</p>
-        <a class="button" href="https://hontabi.app/"><img src="../images/icon.png" alt="" />2027年1月14日 App Storeで公開</a>
-      </div>
-      <a class="about" href="https://hontabi.app/">ほんたびについて</a>
+      <p class="note">
+        ほんたびなら、あなた好みの一節が毎日届く。<br />
+        気になった作品は、全文無料で。<br />
+        <a id="store" href="https://hontabi.app/">↗ App Store</a>
+      </p>
     </section>
+    </div>
   </main>
 
   <script>
+    // App Store のアプリのID（App Store Connect の「App情報」にある Apple ID の数字）。
+    // 予約注文のページができたらここに入れる。空のあいだは、公式サイトに飛ばす
+    const APP_ID = "";
+    if (APP_ID) document.getElementById("store").href = `https://apps.apple.com/jp/app/id${APP_ID}`;
+
     // 一節は、アプリで届く一節から選んだもの（作品はすべて青空文庫）
     const FIRST = {
       author: "夏目漱石", title: "夢十夜",
@@ -427,57 +487,67 @@
       ],
     };
 
-    const card = document.getElementById("card");
+    const stack = document.getElementById("stack");
+    const template = document.getElementById("card-template");
     const after = document.getElementById("after");
-    const cta = document.getElementById("cta");
     const next = { love: 0, life: 0, solitude: 0, nature: 0 }; // テーマごとに、次に出す一節
-    let picked = false; // テーマを選んでめくったか
 
     // 消印の日付：郵便局と同じく、令和の年.月.日
     const now = new Date();
-    document.getElementById("date").textContent =
-      `${now.getFullYear() - 2018}.${now.getMonth() + 1}.${now.getDate()}`;
+    const DATE = `${now.getFullYear() - 2018}.${now.getMonth() + 1}.${now.getDate()}`;
 
-    // おもてに差出人、うらに一節を書く
-    function write(p) {
-      document.getElementById("sender").textContent = `${p.author}より`;
-      document.getElementById("passage").textContent = p.text;
-      document.getElementById("source").innerHTML = `${p.author}<br>『${p.title}』`;
+    // 一節を書いたハガキを1枚作る（伏せた状態）
+    function makeCard(p) {
+      const card = template.content.firstElementChild.cloneNode(true);
+      card.querySelector(".pm-date").textContent = DATE;
+      card.querySelector(".sender").textContent = `${p.author}より`;
+      card.querySelector(".passage").textContent = p.text;
+      card.querySelector(".source").innerHTML = `${p.author}<br>『${p.title}』`;
+      const flip = () => {
+        if (card.classList.contains("flipped") || card.classList.contains("under")) return;
+        card.classList.add("flipped");
+        card.setAttribute("aria-label", "めくったハガキ");
+        document.getElementById("tagline").classList.add("hide");
+        after.classList.add("show");
+      };
+      card.addEventListener("click", flip);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); }
+      });
+      return card;
     }
 
-    // ハガキをめくる（めくったあとは、もう一度押しても戻さない）
-    function flip() {
-      if (card.classList.contains("flipped")) return;
-      card.classList.add("flipped");
-      card.setAttribute("aria-label", "めくったハガキ");
-      after.classList.add("show");
-      if (picked) cta.classList.add("show");
-    }
-    card.addEventListener("click", flip);
-    card.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); }
-    });
-
-    // テーマを選ぶと、そのテーマの一節が書かれたハガキが、伏せた状態でもう1枚届く
+    // テーマを選ぶと、そのテーマの一節が書かれたハガキが、上から落ちてきて重なる
     document.querySelectorAll(".chip").forEach((chip) => {
       chip.addEventListener("click", () => {
         const theme = chip.dataset.theme;
         const list = BY_THEME[theme];
         const p = list[next[theme] % list.length];
         next[theme] += 1;
-        picked = true;
         document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c === chip));
 
-        // 裏返しているあいだに、新しい一節が見えないよう、おもてに戻してから書きかえる
-        card.classList.remove("flipped");
-        card.setAttribute("aria-label", "ハガキをめくる");
-        document.getElementById("sender").textContent = `${p.author}より`;
-        setTimeout(() => write(p), 400);
-        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        // いまのハガキは下になって、少しずれる。もっと下のハガキは片づける
+        const cards = stack.querySelectorAll(".card");
+        cards.forEach((c, i) => {
+          if (i < cards.length - 1) c.remove();
+        });
+        const top = cards[cards.length - 1];
+        if (top) {
+          top.classList.remove("drop");
+          top.classList.add("under");
+          top.style.setProperty("--ur", `${(Math.random() * 4 - 6).toFixed(1)}deg`);
+        }
+
+        // 新しいハガキは、ほんの少し傾いて落ちてくる
+        const card = makeCard(p);
+        card.style.setProperty("--r", `${(Math.random() * 3 - 1.5).toFixed(1)}deg`);
+        card.classList.add("drop");
+        stack.appendChild(card);
+        stack.scrollIntoView({ behavior: "smooth", block: "center" });
       });
     });
 
-    write(FIRST);
+    stack.appendChild(makeCard(FIRST));
   </script>
 </body>
 </html>
