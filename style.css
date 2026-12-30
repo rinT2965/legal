@@ -8,8 +8,6 @@
   --accent: #2973a5; /* 海の青 */
   --sky: #8ab9d4; /* オンボーディングの空 */
   --ground: #e4eef5; /* 今日の一節の地 */
-  --kraft: #d2ae89; /* ハガキの紙 */
-  --kraft-ink: #2e1e13; /* ハガキの上の文字 */
   --mincho: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
   --gothic: -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
 }
@@ -266,46 +264,6 @@ main ol {
 
 
 
-/* 寄付：クラフト紙のハガキ */
-.donation {
-  background: var(--ground);
-  padding: 8px 24px 120px;
-}
-
-.postcard {
-  position: relative;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 40px 32px 32px;
-  border-radius: 16px;
-  background: var(--kraft) url("images/kraft.webp") center / cover;
-  color: var(--kraft-ink);
-  box-shadow: 0 16px 32px rgba(67, 43, 24, 0.18);
-}
-
-.postcard h2 {
-  margin: 0 0 16px;
-  color: var(--kraft-ink);
-  font-size: 24px;
-  line-height: 1.5;
-}
-
-.postcard p {
-  margin: 0 0 16px;
-}
-
-
-.button {
-  display: inline-block;
-  padding: 10px 22px;
-  border-radius: 999px;
-  background: var(--kraft-ink);
-  color: var(--paper);
-  font-size: 15px;
-  font-weight: 700;
-  text-decoration: none;
-}
-
 /* つくった人（いちばん下の海の中） */
 .creator {
   display: flex;
@@ -431,7 +389,4 @@ main ol {
   }
 
 
-  .postcard {
-    padding: 48px 56px 40px;
-  }
 }
