@@ -4,42 +4,138 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ほんたび｜毎日届く、名作の一節</title>
-  <meta name="description" content="ほんたびは、名作文学の一節を毎日届けるiPhone向けの読書アプリです。収録作品はすべて、全文無料で読めます。" />
+  <meta name="description" content="ほんたびは、名作文学の一節を毎日届けるiPhone向けの読書アプリです。読むたびに、あなた好みに。収録作品はすべて、全文無料で読めます。" />
+  <meta name="theme-color" content="#8AB9D4" />
+  <link rel="icon" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <!-- SNSでシェアされたときのカード -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hontabi.app/" />
+  <meta property="og:title" content="ほんたび｜毎日届く、名作の一節" />
+  <meta property="og:description" content="名作文学の一節が毎日届く、iPhone向けの読書アプリ。読むたびに、あなた好みに。すべての作品を、全文無料で。" />
+  <meta property="og:image" content="https://hontabi.app/images/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <main>
-    <p class="app">ほんたび</p>
-    <h1>本と旅に出よう。</h1>
-    <p class="copy">
-      毎日届く、名作の一節。<br />
-      読むたびに、あなた好みに。<br />
-      すべての作品を、全文無料で。
-    </p>
-    <p class="release">2027年1月14日　App Storeで公開</p>
+<body class="home">
 
+  <!-- ===== いちばん上：オンボーディングの空と海 ===== -->
+  <header class="hero">
+    <div class="hero-text">
+      <p class="brand"><img src="images/icon.png" alt="" width="44" height="44" />ほんたび</p>
+      <h1>本と旅に出よう。</h1>
+      <p class="copy">
+        毎日届く、名作の一節。<br />
+        読むたびに、あなた好みに。<br />
+        すべての作品を、全文無料で。
+      </p>
+      <p class="pill">2027年1月14日<span>App Storeで公開</span></p>
+    </div>
+    <div class="scene">
+      <img src="images/hero.webp" alt="海辺の堤防に座って本を読む人と、となりのカモメ" width="1080" height="788" />
+    </div>
+  </header>
+
+  <!-- ===== できること ===== -->
+  <section class="features">
     <h2>ほんたびでできること</h2>
-    <dl class="features">
-      <dt>名作の一節を、毎日お届け</dt>
-      <dd>明治から昭和の文豪たちの作品から、開発者がひとつずつ選んだ一節が、毎日3つ届きます。</dd>
-      <dt>使うほど、あなた好みに</dt>
-      <dd>「生き方」「恋愛」など13のテーマから、気になるものを選んでスタート。お気に入りにした一節や読んだ作品からも好みを汲み取り、届く一節は少しずつあなた好みに。</dd>
-      <dt>すべての作品を、全文無料で</dt>
-      <dd>一節の続きが気になったら、そのまま作品の全文へ。収録している約5,000作品は、すべて無料で読めます。</dd>
-      <dt>お気に入りの一節を、いつでも手元に</dt>
-      <dd>気に入った一節はお気に入りに登録して、いつでも読み返せます。ホーム画面のウィジェットにも表示できます。</dd>
-    </dl>
 
-    <h2>青空文庫への寄付</h2>
-    <p>ほんたびで読める作品は、電子図書館「青空文庫」のデータをもとにしています。ほんたびは、Appleの手数料を除いた売上の15%を、青空文庫を支える「本の未来基金」に寄付します。</p>
-    <p><a href="donation.html">寄付の実績を見る</a></p>
+    <div class="feature">
+      <div class="phone"><img src="images/screen-flip.webp" alt="めくった一節。夏目漱石『夢十夜』" width="560" height="1214" loading="lazy" /></div>
+      <div class="feature-text">
+        <h3>名作の一節が、<br />毎日届く。</h3>
+        <p>明治から昭和の文豪たちの作品から、開発者がひとつずつ選んだ一節が、毎日3つ届きます。ハガキをめくるように、すきま時間に名作にふれられます。</p>
+      </div>
+    </div>
 
-    <ul class="links">
-      <li><a href="donation.html">寄付の実績</a></li>
-      <li><a href="terms.html">利用規約</a></li>
-      <li><a href="privacy.html">プライバシーポリシー</a></li>
-      <li><a href="mailto:hontabi.app@gmail.com">お問い合わせ</a></li>
+    <div class="feature">
+      <div class="phone"><img src="images/screen-taste.webp" alt="気になるテーマを選ぶ画面" width="560" height="1214" loading="lazy" /></div>
+      <div class="feature-text">
+        <h3>使うほど、<br />あなた好みに。</h3>
+        <p>「生き方」「恋愛」など13のテーマから、気になるものを選んでスタート。お気に入りにした一節や読んだ作品からも好みを汲み取り、届く一節は少しずつあなた好みに。</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="phone"><img src="images/screen-read.webp" alt="縦書きで作品の全文を読む画面" width="560" height="1214" loading="lazy" /></div>
+      <div class="feature-text">
+        <h3>収録作品は、<br />全文無料で。</h3>
+        <p>一節の続きが気になったら、そのまま作品の全文へ。約300人の作家の約5,000作品を、すべて無料で読めます。縦書きで、本のようにページをめくって読めます。</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="phone"><img src="images/screen-widget.webp" alt="ホーム画面のウィジェットに、お気に入りの一節" width="560" height="1214" loading="lazy" /></div>
+      <div class="feature-text">
+        <h3>好きな言葉を、<br />いつもそばに。</h3>
+        <p>心に残った一節はお気に入りに登録して、いつでも読み返せます。ホーム画面のウィジェットに表示したり、画像にして友だちに送ったりもできます。</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="phone"><img src="images/screen-shelf.webp" alt="読んだ作品と読みかけの作品が並ぶ本棚" width="560" height="1214" loading="lazy" /></div>
+      <div class="feature-text">
+        <h3>出会った名作は、<br />本棚に。</h3>
+        <p>読んだ作品も、読みかけの作品も、本棚でひと目でわかります。これまでの読書を、いつでも見返せます。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ほんたびプレミアム ===== -->
+  <section class="premium">
+    <p class="eyebrow">ほんたびプレミアム</p>
+    <h2>本との出会いを、<br class="sp" />もっと自由に。</h2>
+    <ul class="premium-list">
+      <li>
+        <h3>毎日、特別な一節をもう2つ</h3>
+        <p>その日の気分に合わせて選べる「気分の一節」と、出会った回数の少ないテーマや作家から選ばれる「未知の一節」を毎日お届けします。</p>
+      </li>
+      <li>
+        <h3>見逃した一節も、あとから</h3>
+        <p>忙しくて読めない日があっても大丈夫。届いた一節は7日間保存されるので、自分のペースで読み進められます。</p>
+      </li>
+      <li>
+        <h3>読みやすさを、自分好みに</h3>
+        <p>行間や紙の色、書体を自由にカスタマイズ。自分にとって心地よい読書画面をつくれます。</p>
+      </li>
     </ul>
-  </main>
+    <p class="price">月額400円／年額3,000円（年額プランは14日間無料）</p>
+  </section>
+
+  <!-- ===== 寄付：クラフト紙のハガキ ===== -->
+  <section class="donation">
+    <div class="postcard">
+      <img class="stamp" src="images/stamp.png" alt="" width="90" height="104" />
+      <h2>青空文庫への寄付</h2>
+      <p>ほんたびで読める作品は、電子図書館「青空文庫」のデータをもとにしています。ほんたびは、Appleの手数料を除いた売上の15%を、青空文庫を支える「本の未来基金」に寄付します。寄付の実績は、このサイトで3か月ごとに公開します。</p>
+      <p><a class="button" href="donation.html">寄付の実績を見る</a></p>
+    </div>
+  </section>
+
+  <!-- ===== つくった人 ===== -->
+  <section class="creator">
+    <img src="images/creator.webp" alt="上田麟太郎" width="120" height="120" loading="lazy" />
+    <div>
+      <p class="eyebrow">つくった人</p>
+      <p class="name">上田麟太郎</p>
+      <p>早稲田大学卒業後、大手PR会社を経て独立。</p>
+    </div>
+  </section>
+
+  <!-- ===== いちばん下：海の青 ===== -->
+  <footer class="footer">
+    <svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 Q150 0 300 20 T600 20 T900 20 T1200 20 V40 H0Z" /></svg>
+    <div class="footer-inner">
+      <p class="footer-lead">2027年1月14日、App Storeで公開。</p>
+      <ul class="footer-links">
+        <li><a href="donation.html">寄付の実績</a></li>
+        <li><a href="terms.html">利用規約</a></li>
+        <li><a href="privacy.html">プライバシーポリシー</a></li>
+        <li><a href="mailto:support@hontabi.app">お問い合わせ</a></li>
+      </ul>
+      <p class="copyright">© 2026 ほんたび</p>
+    </div>
+  </footer>
+
 </body>
 </html>
