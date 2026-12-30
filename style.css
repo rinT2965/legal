@@ -134,7 +134,7 @@ main ol {
   display: flex;
   flex-direction: column;
   background: var(--sky);
-  color: var(--paper);
+  color: var(--text); /* オンボーディングの最初の画面の文字と同じ色 */
   text-align: center;
 }
 
@@ -167,11 +167,10 @@ main ol {
 
 .hero h1 {
   margin: 16px 0 0;
-  color: var(--paper);
+  color: var(--text);
   font-size: clamp(30px, 7.6vw, 38px);
   line-height: 1.4;
   letter-spacing: 0.04em;
-  text-shadow: 0 2px 12px rgba(41, 115, 165, 0.25);
 }
 
 .copy {
