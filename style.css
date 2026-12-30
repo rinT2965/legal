@@ -167,6 +167,8 @@ main ol {
 
 .hero h1 {
   margin: 16px 0 0;
+  /* 「。」は見た目が軽いので、そのぶん右へ寄せて、真ん中に見えるようにする（デモと同じ） */
+  padding-left: 0.5em;
   color: var(--text);
   font-size: clamp(30px, 7.6vw, 38px);
   line-height: 1.4;
