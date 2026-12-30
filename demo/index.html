@@ -85,12 +85,10 @@
       transform: rotate(var(--r, 0deg));
     }
 
-    /* 下になったハガキは、少しずれて見える。押しても反応しない */
+    /* 下になったハガキは、その場から動かさない。押しても反応しない */
     .card.under {
       cursor: default;
       pointer-events: none;
-      transition: transform 0.5s ease;
-      transform: translate(var(--dx, -6px), 6px) rotate(var(--ur, -3deg));
     }
 
     /* 上から、するっと落ちてくる */
@@ -317,7 +315,7 @@
       align-self: center;
       margin: 0;
       font-family: var(--mincho);
-      font-size: 18px;
+      font-size: 27px;
       font-weight: 700;
       letter-spacing: 0.12em;
       transition: opacity 0.4s ease;
@@ -393,12 +391,14 @@
     }
 
     .note a {
-      display: inline-block;
-      margin-top: 4px;
-      color: #fff;
-      font-weight: 700;
+      color: inherit;
       text-decoration: underline;
-      text-underline-offset: 3px;
+      text-decoration-color: rgba(255, 255, 255, 0.6);
+      text-underline-offset: 4px;
+    }
+
+    .note a:active {
+      opacity: 0.7;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -449,9 +449,7 @@
       </div>
 
       <p class="note">
-        ほんたびなら、あなた好みの一節が毎日届く。<br />
-        気になった作品は、全文無料で。<br />
-        <a id="store" href="https://hontabi.app/">↗ App Store</a>
+        <a id="store" href="https://hontabi.app/">ほんたびなら、あなた好みの一節が毎日届く。<br />気になった作品は、全文無料で。↗</a>
       </p>
     </section>
     </div>
@@ -535,15 +533,17 @@
         if (top) {
           top.classList.remove("drop");
           top.classList.add("under");
-          top.style.setProperty("--ur", `${(Math.random() * 4 - 6).toFixed(1)}deg`);
         }
 
         // 新しいハガキは、ほんの少し傾いて落ちてくる
         const card = makeCard(p);
-        card.style.setProperty("--r", `${(Math.random() * 3 - 1.5).toFixed(1)}deg`);
+        const prev = top ? parseFloat(top.style.getPropertyValue("--r")) || 0 : 0;
+        let r = (Math.random() * 2 + 1.2) * (Math.random() < 0.5 ? -1 : 1); // 1.2〜3.2度、左右どちらか
+        if (Math.abs(prev + r) > 3.5) r = -r; // 傾きすぎないように
+        card.style.setProperty("--r", `${(prev + r).toFixed(1)}deg`);
         card.classList.add("drop");
         stack.appendChild(card);
-        stack.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (stack.getBoundingClientRect().top < 0) stack.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
 
