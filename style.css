@@ -211,12 +211,6 @@ main ol {
 }
 
 .features > h2,
-.premium h2 {
-  margin: 0 0 48px;
-  text-align: center;
-  font-size: 26px;
-  line-height: 1.5;
-}
 
 .feature {
   display: flex;
@@ -258,12 +252,6 @@ main ol {
   margin: 0;
 }
 
-/* プレミアム */
-.premium {
-  padding: 72px 24px;
-  text-align: center;
-}
-
 .eyebrow {
   margin: 0 0 8px;
   color: var(--accent);
@@ -272,47 +260,16 @@ main ol {
   letter-spacing: 0.08em;
 }
 
-.premium h2 {
-  margin-bottom: 36px;
-}
 
-.premium-list {
-  display: grid;
-  gap: 16px;
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 0;
-  list-style: none;
-  text-align: left;
-}
 
-.premium-list li {
-  padding: 24px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: #fafbfc;
-}
 
-.premium-list h3 {
-  margin: 0 0 8px;
-  font-size: 19px;
-  line-height: 1.5;
-}
 
-.premium-list p {
-  margin: 0;
-  font-size: 15px;
-}
 
-.price {
-  margin: 28px 0 0;
-  color: var(--mute);
-  font-size: 14px;
-}
 
 /* 寄付：クラフト紙のハガキ */
 .donation {
-  padding: 24px 24px 104px;
+  background: var(--ground);
+  padding: 8px 24px 120px;
 }
 
 .postcard {
@@ -473,9 +430,6 @@ main ol {
     font-size: 30px;
   }
 
-  .premium-list {
-    grid-template-columns: repeat(3, 1fr);
-  }
 
   .postcard {
     padding: 48px 56px 40px;
