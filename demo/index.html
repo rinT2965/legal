@@ -295,10 +295,35 @@
       color: var(--text);
     }
 
-    /* ===== めくったあとに出るもの ===== */
-    .after {
+    /* ===== ハガキの下：めくる前はコピー、めくったあとは質問 ===== */
+    /* 2つを同じ場所に重ねて、入れかえる（ページの高さが変わらないように） */
+    .below {
+      display: grid;
+      justify-items: center;
       width: min(100%, 360px);
       margin-top: 32px;
+    }
+
+    .below > * {
+      grid-area: 1 / 1;
+    }
+
+    .tagline {
+      align-self: start;
+      margin: 6px 0 0;
+      font-family: var(--mincho);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      transition: opacity 0.4s ease;
+    }
+
+    .tagline.hide {
+      opacity: 0;
+    }
+
+    .after {
+      width: 100%;
       text-align: center;
       opacity: 0;
       transform: translateY(8px);
@@ -388,6 +413,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .card-inner,
+      .tagline,
       .after {
         transition: none;
       }
@@ -421,6 +447,8 @@
       </div>
     </template>
 
+    <div class="below">
+    <p class="tagline" id="tagline">本と旅に出よう。</p>
     <section class="after" id="after" aria-live="polite">
       <p class="ask">次は、どんな一節を読みたい？</p>
       <div class="chips">
@@ -436,6 +464,7 @@
       </div>
       <a class="about" href="https://hontabi.app/">ほんたびについて</a>
     </section>
+    </div>
   </main>
 
   <script>
@@ -485,6 +514,7 @@
         if (card.classList.contains("flipped") || card.classList.contains("under")) return;
         card.classList.add("flipped");
         card.setAttribute("aria-label", "めくったハガキ");
+        document.getElementById("tagline").classList.add("hide");
         after.classList.add("show");
         if (picked) cta.classList.add("show");
       };
