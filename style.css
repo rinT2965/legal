@@ -227,17 +227,9 @@ main ol {
 /* できること */
 .features {
   background: var(--ground);
-  padding: 112px 24px 136px;
+  padding: 120px 24px 136px;
 }
 
-/* いちばん大きな見出し */
-.features > h2 {
-  margin: 0 0 96px;
-  font-size: 30px;
-  line-height: 1.4;
-  letter-spacing: 0.06em;
-  text-align: center;
-}
 
 .feature {
   display: flex;
@@ -273,7 +265,6 @@ main ol {
   text-align: center;
 }
 
-/* 大見出しより小さい見出し */
 .feature-text h3 {
   margin: 0 0 16px;
   font-size: 20px;
@@ -368,13 +359,9 @@ main ol {
   }
 
   .features {
-    padding: 160px 24px 184px;
+    padding: 168px 24px 184px;
   }
 
-  .features > h2 {
-    margin-bottom: 136px;
-    font-size: 38px;
-  }
 
   .feature {
     flex-direction: row;
