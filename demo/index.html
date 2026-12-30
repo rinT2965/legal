@@ -313,7 +313,10 @@
     /* コピーは、ハガキの下の余白の、ちょうど真ん中に */
     .tagline {
       align-self: center;
-      margin: 0;
+      /* 「。」は見た目が軽く、字間も最後の字のうしろにつくので、そのぶん右へ寄せる。
+         数字の真ん中より少し上のほうが、真ん中に見えるので、少し持ち上げる */
+      margin: 0 0 0.9em;
+      padding-left: 0.55em;
       font-family: var(--mincho);
       font-size: 27px;
       font-weight: 700;
@@ -321,13 +324,15 @@
       transition: opacity 0.4s ease;
     }
 
+    /* 消えたコピーが、下のチップの邪魔をしないように */
     .tagline.hide {
       opacity: 0;
+      pointer-events: none;
     }
 
     .after {
-      align-self: start;
-      padding: 24px 0 28px;
+      align-self: center;
+      padding: 28px 0 32px;
       width: 100%;
       text-align: center;
       opacity: 0;
@@ -340,6 +345,7 @@
     .after:not(.show) {
       position: absolute;
       top: 0;
+      align-self: start;
       height: 0;
       overflow: hidden;
     }
@@ -351,9 +357,9 @@
     }
 
     .ask {
-      margin: 0 0 12px;
+      margin: 0 0 16px;
       font-family: var(--mincho);
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
     }
 
@@ -365,26 +371,29 @@
     }
 
     .chip {
-      padding: 8px 18px;
+      padding: 7px 16px;
       border: 1px solid rgba(255, 255, 255, 0.9);
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.92);
       color: var(--text);
       font: inherit;
-      font-size: 14px;
+      font-size: 13px;
       cursor: pointer;
     }
 
+    /* 選んでいるチップは、押しても何も起きない */
     .chip.on {
       border-color: var(--ink);
       background: var(--ink);
       color: #fff;
+      cursor: default;
+      pointer-events: none;
     }
 
 
     /* めくったあと、チップの下に出る控えめな案内 */
     .note {
-      margin: 22px 0 0;
+      margin: 30px 0 0;
       font-size: 12.5px;
       line-height: 1.8;
       color: rgba(255, 255, 255, 0.92);
@@ -518,17 +527,18 @@
     // テーマを選ぶと、そのテーマの一節が書かれたハガキが、上から落ちてきて重なる
     document.querySelectorAll(".chip").forEach((chip) => {
       chip.addEventListener("click", () => {
+        if (chip.classList.contains("on")) return;
         const theme = chip.dataset.theme;
         const list = BY_THEME[theme];
         const p = list[next[theme] % list.length];
         next[theme] += 1;
-        document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c === chip));
-
-        // いまのハガキは下になって、少しずれる。もっと下のハガキは片づける
-        const cards = stack.querySelectorAll(".card");
-        cards.forEach((c, i) => {
-          if (i < cards.length - 1) c.remove();
+        document.querySelectorAll(".chip").forEach((c) => {
+          c.classList.toggle("on", c === chip);
+          c.setAttribute("aria-pressed", c === chip ? "true" : "false");
         });
+
+        // いまのハガキは、その場で下になる。ハガキは片づけず、どんどん重ねていく
+        const cards = stack.querySelectorAll(".card");
         const top = cards[cards.length - 1];
         if (top) {
           top.classList.remove("drop");
