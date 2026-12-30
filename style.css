@@ -280,6 +280,13 @@ main ol {
   line-height: 2;
 }
 
+/* スマホでは、本文の左右に見出しより広めの余白をとる */
+@media (max-width: 799px) {
+  .feature-text p {
+    padding: 0 16px;
+  }
+}
+
 .eyebrow {
   margin: 0 0 8px;
   color: var(--accent);
