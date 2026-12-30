@@ -227,49 +227,65 @@ main ol {
 /* できること */
 .features {
   background: var(--ground);
-  padding: 72px 24px 40px;
+  padding: 112px 24px 136px;
 }
 
-.features > h2,
+/* いちばん大きな見出し */
+.features > h2 {
+  margin: 0 0 96px;
+  font-size: 30px;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
 
 .feature {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 28px;
+  gap: 40px;
   max-width: 880px;
-  margin: 0 auto 72px;
+  margin: 0 auto 120px;
+}
+
+.feature:last-child {
+  margin-bottom: 0;
 }
 
 .phone {
   flex: none;
-  width: 240px;
-  padding: 8px;
-  border-radius: 38px;
+  width: 216px;
+  padding: 7px;
+  border-radius: 34px;
   background: var(--ink);
-  box-shadow: 0 20px 40px rgba(28, 28, 28, 0.16);
+  box-shadow: 0 24px 48px rgba(28, 28, 28, 0.12);
 }
 
 .phone img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 30px;
+  border-radius: 27px;
 }
 
 .feature-text {
-  max-width: 420px;
+  max-width: 340px;
   text-align: center;
 }
 
+/* 大見出しより小さい見出し */
 .feature-text h3 {
-  margin: 0 0 12px;
-  font-size: 26px;
-  line-height: 1.45;
+  margin: 0 0 16px;
+  font-size: 20px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
 }
 
 .feature-text p {
   margin: 0;
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 2;
 }
 
 .eyebrow {
@@ -278,49 +294,6 @@ main ol {
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.08em;
-}
-
-
-
-
-
-
-
-/* つくった人（いちばん下の海の中） */
-.creator {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  margin: 0 auto 36px;
-  padding-bottom: 32px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-  max-width: 560px;
-  text-align: left;
-}
-
-.creator img {
-  flex: none;
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid rgba(255, 255, 255, 0.6);
-}
-
-.creator p {
-  margin: 0;
-}
-
-.creator .eyebrow {
-  margin-bottom: 2px;
-  color: rgba(255, 255, 255, 0.75);
-}
-
-.creator .name {
-  font-family: var(--mincho);
-  font-weight: 700;
-  font-size: 20px;
 }
 
 /* いちばん下：海の青 */
@@ -341,25 +314,26 @@ main ol {
 }
 
 .footer-inner {
-  padding: 40px 24px 32px;
+  padding: 56px 24px 40px;
 }
 
 .footer-lead {
-  margin: 0 0 20px;
+  margin: 0 0 28px;
   font-family: var(--mincho);
   font-weight: 700;
-  font-size: 20px;
+  font-size: 17px;
+  letter-spacing: 0.04em;
 }
 
 .footer-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 24px;
+  gap: 8px 28px;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .footer-links a {
@@ -367,9 +341,10 @@ main ol {
 }
 
 .copyright {
-  margin: 24px 0 0;
-  font-size: 12px;
-  opacity: 0.8;
+  margin: 32px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
 }
 
 /* スマホだけの改行 */
@@ -392,10 +367,24 @@ main ol {
     font-size: 15px;
   }
 
+  .features {
+    padding: 160px 24px 184px;
+  }
+
+  .features > h2 {
+    margin-bottom: 136px;
+    font-size: 38px;
+  }
+
   .feature {
     flex-direction: row;
     justify-content: center;
-    gap: 64px;
+    gap: 112px;
+    margin-bottom: 160px;
+  }
+
+  .phone {
+    width: 232px;
   }
 
   .feature:nth-of-type(even) {
@@ -407,7 +396,11 @@ main ol {
   }
 
   .feature-text h3 {
-    font-size: 30px;
+    font-size: 24px;
+  }
+
+  .footer-inner {
+    padding: 72px 24px 48px;
   }
 
 
